@@ -75,8 +75,10 @@ const observer = new MutationObserver((mutations) => {
             if (node instanceof Element && node.tagName === 'VIDEO') {
                 renderVideoPlayer(node);
             }
-            for (const el of node.querySelectorAll('video')) {
-                renderVideoPlayer(el);
+            if (node instanceof NodeList) {
+                for (const el of node.querySelectorAll('video')) {
+                    renderVideoPlayer(el);
+                }
             }
         }
     }

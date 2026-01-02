@@ -1,6 +1,6 @@
 {
-  "name": "Better instagram videos",
-  "description": "Adds persistent volume control and removes auto-mute and auto-play from instagram videos",
+  "name": "Better Instagram videos",
+  "description": "Adds persistent volume control, video player options and removes auto-mute and auto-play from Instagram videos",
   "version": "1.0",
   "manifest_version": 3,
   "icons": {

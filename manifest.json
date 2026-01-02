@@ -1,6 +1,6 @@
 {
-  "name": "Hello Extensions of the world!",
-  "description": "Base Level Extension",
+  "name": "Better instagram videos",
+  "description": "Adds persistent volume control and removes auto-mute auto-play from instagram videos",
   "version": "1.0",
   "manifest_version": 3,
   "action": {

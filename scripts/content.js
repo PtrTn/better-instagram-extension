@@ -9,6 +9,7 @@ function renderVideoPlayer(video) {
 
     // todo, fix for homepage videos
     // todo, fix opening new tab from explore page (refreshing the opened page fixes it)
+    // todo, fix volume not changing when adjusting slider
 
     // Remove instagram controls
     if (video.nextSibling) {

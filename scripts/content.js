@@ -1,5 +1,5 @@
 function renderVideoPlayer(video) {
-    if (!video) {
+    if (!video || video.isSetup === true) {
         return;
     }
 
@@ -26,7 +26,7 @@ function renderVideoPlayer(video) {
     let playedByUser = false;
     video.addEventListener('play', () => {
         if (playedByUser === false) {
-            // video.pause(); // todo, why does a video get played twice?
+            video.pause();
             return;
         }
         playedByUser = false;
@@ -67,6 +67,8 @@ function renderVideoPlayer(video) {
 
     player.pause();
     player.restart();
+
+    video.isSetup = true;
 }
 
 const observer = new MutationObserver((mutations) => {

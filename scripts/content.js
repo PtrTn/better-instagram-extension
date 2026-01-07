@@ -66,6 +66,7 @@ function renderVideoPlayer(video) {
     });
 
     player.pause();
+    player.restart();
 }
 
 const observer = new MutationObserver((mutations) => {

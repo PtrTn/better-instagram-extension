@@ -65,22 +65,24 @@ function renderVideoPlayer(video) {
         player.volume = data.volume;
     });
 
+    // Stop auto-play on load and rewind to start of video
     player.pause();
     player.restart();
 
+    // Prevent duplicate setup
     video.isSetup = true;
 }
 
 const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
         // If a new article was added.
-        for (const node of mutation.addedNodes) {
-            if (node instanceof Element && node.tagName === 'VIDEO') {
-                renderVideoPlayer(node);
+        for (const addedNode of mutation.addedNodes) {
+            if (addedNode instanceof Element && addedNode.tagName === 'VIDEO') {
+                renderVideoPlayer(addedNode);
             }
-            if (node instanceof Element && node.tagName === 'DIV') {
-                for (const el of node.querySelectorAll('video')) {
-                    renderVideoPlayer(el);
+            if (addedNode instanceof Element && addedNode.tagName === 'DIV') {
+                for (const childNode of addedNode.querySelectorAll('video')) {
+                    renderVideoPlayer(childNode);
                 }
             }
         }

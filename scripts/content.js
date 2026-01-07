@@ -7,6 +7,9 @@ function renderVideoPlayer(video) {
     let playerDiv = document.querySelector('main > div > div');
     playerDiv.style.maxWidth = '';
 
+    // todo, fix for homepage videos
+    // todo, fix opening new tab from explore page (refreshing the opened page fixes it)
+
     // Remove instagram controls
     if (video.nextSibling) {
         video.nextSibling.remove();

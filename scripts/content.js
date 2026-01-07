@@ -4,7 +4,7 @@ function renderVideoPlayer(video) {
     }
 
     // Remove width limitation on container
-    var playerDiv = document.querySelector('main > div > div');
+    let playerDiv = document.querySelector('main > div > div');
     playerDiv.style.maxWidth = '';
 
     // Remove instagram controls
@@ -22,7 +22,7 @@ function renderVideoPlayer(video) {
         video.muted = false;
     }, false);
 
-    // Cancel auto-play
+    // Cancel auto-play on load
     let playedByUser = false;
     video.addEventListener('play', () => {
         if (playedByUser === false) {
@@ -41,7 +41,7 @@ function renderVideoPlayer(video) {
         video.pause();
     });
 
-    var controls = ['play', 'progress', 'mute', 'volume', 'settings','fullscreen'];
+    let controls = ['play', 'progress', 'mute', 'volume', 'settings','fullscreen'];
     const player = new Plyr(video, {
         autoplay: false,
         hideControls: false,

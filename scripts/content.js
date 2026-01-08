@@ -12,8 +12,6 @@ function renderVideoPlayer(video) {
         video.nextSibling.remove();
     }
 
-    // todo: test if carousel videos work
-
     // Cancel auto-mute
     let mutedByUser = false;
     video.addEventListener('volumechange', function (event) {
@@ -86,7 +84,7 @@ const observer = new MutationObserver((mutations) => {
             if (addedNode instanceof Element && addedNode.tagName === 'VIDEO') {
                 renderVideoPlayer(addedNode);
             }
-            if (addedNode instanceof Element && ['DIV', 'ARTICLE'].includes(addedNode.tagName)) {
+            if (addedNode instanceof Element && ['DIV', 'ARTICLE', 'UL', 'LI'].includes(addedNode.tagName)) {
                 for (const childNode of addedNode.querySelectorAll('video')) {
                     renderVideoPlayer(childNode);
                 }

@@ -12,7 +12,6 @@ function renderVideoPlayer(video) {
         video.nextSibling.remove();
     }
 
-    // todo: apply to new videos when scrolling homepage
     // todo: test if carousel videos work
 
     // Cancel auto-mute
@@ -87,7 +86,7 @@ const observer = new MutationObserver((mutations) => {
             if (addedNode instanceof Element && addedNode.tagName === 'VIDEO') {
                 renderVideoPlayer(addedNode);
             }
-            if (addedNode instanceof Element && addedNode.tagName === 'DIV') {
+            if (addedNode instanceof Element && ['DIV', 'ARTICLE'].includes(addedNode.tagName)) {
                 for (const childNode of addedNode.querySelectorAll('video')) {
                     renderVideoPlayer(childNode);
                 }

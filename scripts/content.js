@@ -1,5 +1,6 @@
 function renderVideoPlayer(video) {
     if (!video || video.isSetup === true) {
+        // Prevent duplicate configurations
         return;
     }
 
@@ -61,29 +62,30 @@ function renderVideoPlayer(video) {
             }
         },
     });
+    // Apply previously stored volume
     chrome.storage.sync.get(['volume'], function (data) {
         player.volume = data.volume;
     });
 
-    // Prevent cropping out when viewing from homepage
+    // Prevent cropping when viewing from homepage
     player.elements.container.style.height = '100%';
 
     // Stop auto-play on load and rewind to start of video
     player.pause();
     player.restart();
 
-    // Prevent duplicate setup
     video.isSetup = true;
-
 }
 
 const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
-        // If a new article was added.
+        // Monitor changes to HTML
         for (const addedNode of mutation.addedNodes) {
+            // Apply rules to any video that's found
             if (addedNode instanceof Element && addedNode.tagName === 'VIDEO') {
                 renderVideoPlayer(addedNode);
             }
+            // Look for nested videos in certain elements
             if (addedNode instanceof Element && ['DIV', 'ARTICLE', 'UL', 'LI'].includes(addedNode.tagName)) {
                 for (const childNode of addedNode.querySelectorAll('video')) {
                     renderVideoPlayer(childNode);

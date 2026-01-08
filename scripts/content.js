@@ -12,6 +12,9 @@ function renderVideoPlayer(video) {
         video.nextSibling.remove();
     }
 
+    // todo: apply to new videos when scrolling homepage
+    // todo: test if carousel videos work
+
     // Cancel auto-mute
     let mutedByUser = false;
     video.addEventListener('volumechange', function (event) {

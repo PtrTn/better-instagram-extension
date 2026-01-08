@@ -7,10 +7,6 @@ function renderVideoPlayer(video) {
     let playerDiv = document.querySelector('main > div > div');
     playerDiv.style.maxWidth = '';
 
-    // todo, fix for homepage videos
-    // todo, fix opening new tab from explore page (refreshing the opened page fixes it)
-    // todo, fix volume not changing when adjusting slider
-
     // Remove instagram controls
     if (video.nextSibling) {
         video.nextSibling.remove();
@@ -69,12 +65,16 @@ function renderVideoPlayer(video) {
         player.volume = data.volume;
     });
 
+    // Prevent cropping out when viewing from homepage
+    player.elements.container.style.height = '100%';
+
     // Stop auto-play on load and rewind to start of video
     player.pause();
     player.restart();
 
     // Prevent duplicate setup
     video.isSetup = true;
+
 }
 
 const observer = new MutationObserver((mutations) => {
